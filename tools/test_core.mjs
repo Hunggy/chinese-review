@@ -830,14 +830,19 @@ mj.forEach((it) => {
   /* v1.3：所有名句都有 src_full（無篇名時＝書名），exam 1 的 note 須提示寫全名 */
   ok(!!it.src_full_t && !!it.src_full_s, it.id + ' 有完整出處 src_full（無篇名時＝書名）');
   ok(it.src_full_t.indexOf(it.src_t.replace(/^《|》$/g, '')) >= 0, it.id + ' src_full_t 以書名開頭');
-  if (C.item_exam(it) === 1) {
-    ok(String(it.note || '').indexOf(it.src_full_t) >= 0, it.id + ' exam 1 note 含完整出處（全名）');
+  if (C.item_exam(it) === 1 && it.src_full_t !== it.src_t) {
+    ok(String(it.note || '').indexOf(it.src_full_t) >= 0, it.id + ' exam 1 帶篇名 note 含完整出處（全名）');
+  }
+  /* 書名即完整出處（無篇名）時不得再提示「只寫書名不計分」——自相矛盾 */
+  if (it.src_full_t === it.src_t) {
+    ok(String(it.note || '').indexOf('只寫書名不計分') < 0, it.id + ' 無篇名時不提示須寫全名');
   }
 });
 const exam1_mj = mj.filter((it) => C.item_exam(it) === 1);
 const exam2_mj = mj.filter((it) => C.item_exam(it) === 2);
 ok(exam1_mj.length > 0 && exam2_mj.length > 0, '第 1／2 次大測名句都有資料（' + exam1_mj.length + '/' + exam2_mj.length + '）');
-ok(exam1_mj.every((it) => String(it.note || '').indexOf('出處須寫全名') >= 0), 'exam 1 名句 note 提示出處須寫全名');
+ok(exam1_mj.filter((it) => it.src_full_t !== it.src_t).every((it) => String(it.note || '').indexOf('出處須寫全名') >= 0),
+  'exam 1 帶篇名的名句 note 提示出處須寫全名');
 ok(exam2_mj.filter((it) => it.src_full_t !== it.src_t).every((it) => String(it.note || '').indexOf('作答填書名即可') >= 0),
   'exam 2 帶篇名的名句 note 註明只需書名');
 

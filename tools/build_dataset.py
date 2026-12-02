@@ -817,7 +817,9 @@ def build_dataset(now: str = None):
                 src_note = ""
                 if src_full_t:
                     if item["exam"] == 1:
-                        src_note = "出處須寫全名（%s），只寫書名不計分" % src_full_t
+                        # 有篇名才提醒「須寫全名」；書名本身就是完整出處時不必提示
+                        if has_detail:
+                            src_note = "出處須寫全名（%s），只寫書名不計分" % src_full_t
                     elif has_detail:
                         src_note = "原句見%s，作答填書名即可" % src_full_t
                 if src_note:
