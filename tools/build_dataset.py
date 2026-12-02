@@ -116,6 +116,7 @@ UNITS_CONFIG = [
     {"file": "第1段_第2次_蘭亭集序_cijie.csv", "id": "lanting", "name": "《蘭亭集序》", "module": "cijie", "seg": 1, "exam": 2},
     {"file": "第1段_第2次_蘭亭集序_常識.csv", "id": "lanting_cs", "name": "《蘭亭集序》・常識", "module": "changshi", "seg": 1, "exam": 2},
     {"file": "第1段_第2次_蘭亭集序_名句.csv", "id": "lanting_mj", "name": "名句・蘭亭集序", "module": "mingju", "seg": 1, "exam": 2},
+    {"file": "第2段_第1次_名句.csv", "id": "mingju2", "name": "名句・諸子詩詞曲", "module": "mingju", "seg": 2, "exam": 1},
 ]
 
 ID_PREFIX = {"mingju": "mj", "cijie": "cj", "changshi": "cs"}
