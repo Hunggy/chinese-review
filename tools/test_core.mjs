@@ -627,6 +627,15 @@ eq(C.toggle_hard(id0).hard, true, '標記 hard');
 eq(C.item_stats(id0).hard, true, 'hard 已保存');
 eq(C.toggle_hard(id0).hard, false, '取消 hard');
 
+/* 標記篩選（統計頁「wrong>0 或 hard」篩選的資料層依據）：
+ * 沒答錯過的題（wrong=0）只靠 hard 也要能被篩出；取消後篩不出 */
+eq(C.toggle_hard(id1).hard, true, '標記沒答錯過的題（wrong=0 只靠 hard）');
+ok(C.all_stats().filter(function (r) { return r.wrong > 0 || r.hard; }).some(function (r) { return r.id === id1; }),
+  '標記後能被「錯題或標記」篩出');
+C.set_hard(id1, false);   /* 與統計頁 unmark 按鈕同一 API */
+ok(!C.all_stats().filter(function (r) { return r.wrong > 0 || r.hard; }).some(function (r) { return r.id === id1; }),
+  '取消標記後篩不出');
+
 const sum = C.summary();
 eq(sum.today_answered, 5, '今日已答統計');
 eq(sum.today_correct, 3, '今日答對統計');

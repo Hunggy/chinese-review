@@ -230,7 +230,7 @@
         '</section>' +
         '<div class="module-grid">' + cards + '</div>' +
         '<div class="quick-row">' +
-          '<button class="quick" type="button" data-action="open-stats">📊 錯題統計</button>' +
+          '<button class="quick" type="button" data-action="open-stats">📊 錯題／標記</button>' +
           '<button class="quick" type="button" data-action="open-browse">📖 瀏覽</button>' +
           '<button class="quick" type="button" data-action="open-settings">⚙️ 設定</button>' +
         '</div>' +
@@ -750,7 +750,7 @@
           '</article>' +
 
           '<div class="quiz-actions">' +
-            '<button class="btn-mini" type="button" data-action="hard" aria-pressed="' + (hard_state ? 'true' : 'false') + '"' + (state === 'review' ? ' hidden' : '') + '>⭐ 標記</button>' +
+            '<button class="btn-mini" type="button" data-action="hard" aria-pressed="' + (hard_state ? 'true' : 'false') + '"' + (state === 'review' ? ' hidden' : '') + '>' + (hard_state ? '★ 已標記' : '⭐ 標記') + '</button>' +
             '<button class="btn-mini" type="button" data-action="giveup"' + (state === 'asking' ? '' : ' hidden') + '>看答案</button>' +
             '<button class="btn btn-primary" type="button" data-action="next"' + (state === 'asking' || state === 'flash-front' || state === 'flash-back' ? ' hidden' : '') + '>' + h(next_label) + '</button>' +
             '<button class="btn-mini" type="button" data-action="prev-review"' + (can_review ? '' : ' hidden') + '>‹ 回顧</button>' +
@@ -922,9 +922,13 @@
    * ============================================================ */
 
   function stats_html() {
-    var rows = C.all_stats().filter(function (r) { return r.wrong > 0; });
+    /* 清單＝有答錯（wrong>0）或有標記（hard）的題；排序沿用 all_stats 既有順序 */
+    var rows = C.all_stats().filter(function (r) { return r.wrong > 0 || r.hard; });
+    var wrong_rows = rows.filter(function (r) { return r.wrong > 0; });
+    var hard_rows = rows.filter(function (r) { return r.hard; });
     var sm = C.summary();
-    var avg = rows.length ? (rows.reduce(function (a, r) { return a + r.wrong; }, 0) / rows.length) : 0;
+    /* 平均錯次維持只算有答錯的題（被標記不代表答錯過） */
+    var avg = wrong_rows.length ? (wrong_rows.reduce(function (a, r) { return a + r.wrong; }, 0) / wrong_rows.length) : 0;
 
     var body = rows.map(function (r) {
       /* 統計頁固定用「給上默下」呈現名句題面（方向只影響作答，不影響清單） */
@@ -937,6 +941,9 @@
           (sl ? '<span class="q-scope"> · ' + h(sl) + '</span>' : '') + '</td>' +
         '<td>' + r.wrong + '</td>' +
         '<td>' + r.correct + '</td>' +
+        '<td>' + (r.hard
+          ? '<button class="unmark" type="button" data-action="unmark" data-id="' + h(r.id) + '" aria-label="取消標記">⭐</button>'
+          : '—') + '</td>' +
         '</tr>';
     }).join('');
 
@@ -945,16 +952,18 @@
         '<section class="stats-screen">' +
           '<div class="stats-summary">' +
             '<div class="stat"><span class="stat-value">' + sm.wrong_total + '</span><span class="stat-label">錯題數</span></div>' +
+            '<div class="stat"><span class="stat-value">' + hard_rows.length + '</span><span class="stat-label">標記數</span></div>' +
             '<div class="stat"><span class="stat-value">' + (avg ? avg.toFixed(1) : '0') + '</span><span class="stat-label">平均錯次</span></div>' +
           '</div>' +
           (rows.length
-            ? '<table class="wrong-table"><thead><tr><th>題目</th><th>答錯</th><th>答對</th></tr></thead><tbody>' + body + '</tbody></table>'
+            ? '<table class="wrong-table"><thead><tr><th>題目</th><th>答錯</th><th>答對</th><th>標記</th></tr></thead><tbody>' + body + '</tbody></table>'
             : '') +
           '<div class="stats-actions">' +
-            '<button class="btn btn-primary" type="button" data-action="practice-wrong"' + (rows.length ? '' : ' disabled') + '>只練這些錯題</button>' +
-            '<button class="btn btn-ghost" type="button" data-action="clear-wrong"' + (rows.length ? '' : ' disabled') + '>清空錯題記錄</button>' +
+            '<button class="btn btn-primary" type="button" data-action="practice-wrong"' + (wrong_rows.length ? '' : ' disabled') + '>只練錯題</button>' +
+            '<button class="btn btn-ghost" type="button" data-action="practice-hard"' + (hard_rows.length ? '' : ' disabled') + '>只練標記</button>' +
+            '<button class="btn btn-ghost" type="button" data-action="clear-wrong"' + (wrong_rows.length ? '' : ' disabled') + '>清空錯題記錄</button>' +
           '</div>' +
-          '<p class="empty"' + (rows.length ? ' hidden' : '') + '>還沒有錯題，繼續保持。</p>' +
+          '<p class="empty"' + (rows.length ? ' hidden' : '') + '>還沒有錯題或標記，繼續保持。</p>' +
         '</section>' +
       '</main>';
   }
@@ -1375,13 +1384,24 @@
     if (!item && S.last) item = C.item(S.last.id);
     if (!item) return;
     var e = C.toggle_hard(item.id);
-    if (btn) btn.setAttribute('aria-pressed', e && e.hard ? 'true' : 'false');
+    if (btn) {
+      btn.setAttribute('aria-pressed', e && e.hard ? 'true' : 'false');
+      /* 標記態連文案一起換（T 走站內繁簡機制），不必整頁重繪 */
+      btn.textContent = T(e && e.hard ? '★ 已標記' : '⭐ 標記');
+    }
     toast(e && e.hard ? '已標記為待加強' : '已取消標記');
   }
 
   function practice_wrong(ids) {
     var list = ids || C.all_stats().filter(function (r) { return r.wrong > 0; }).map(function (r) { return r.id; });
     if (!list.length) { toast('沒有錯題'); return; }
+    start_session({ module: 'mixed', ids: list, mode: 'practice' });
+  }
+
+  /* 只練被 ⭐ 標記的題（不管有沒有答錯過） */
+  function practice_hard() {
+    var list = C.all_stats().filter(function (r) { return r.hard; }).map(function (r) { return r.id; });
+    if (!list.length) { toast('沒有標記的題目'); return; }
     start_session({ module: 'mixed', ids: list, mode: 'practice' });
   }
 
@@ -1525,10 +1545,16 @@
     }
     if (S.screen === 'stats') {
       if (action === 'practice-wrong') { practice_wrong(); return; }
+      if (action === 'practice-hard') { practice_hard(); return; }
+      if (action === 'unmark') {
+        var uid = el.getAttribute('data-id');
+        if (uid && C.item(uid)) { C.set_hard(uid, false); toast('已取消標記'); render(); }
+        return;
+      }
       if (action === 'clear-wrong') {
         confirm_overlay({
           title: '清空錯題記錄？',
-          text: '所有題目的「答錯次數」會歸零，答對次數保留。',
+          text: '所有題目的「答錯次數」會歸零，答對次數與標記保留。',
           ok_label: '清空', danger: true,
           on_ok: function () { C.clear_wrong(); close_overlay(); toast('已清空錯題記錄'); render(); }
         });

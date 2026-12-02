@@ -1551,7 +1551,7 @@ a { color: var(--accent-ink); text-underline-offset: 3px; }
 
 .stats-summary {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);   /* 錯題數 · 標記數 · 平均錯次，同首頁 hero-stats 的三格 */
   background: var(--paper-2);
   border: 1px solid var(--line);
   border-top: 2px solid var(--gold);
@@ -1593,6 +1593,19 @@ a { color: var(--accent-ink); text-underline-offset: 3px; }
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+
+/* 標記欄：點 ⭐ 直接取消標記 */
+.wrong-table .unmark {
+  padding: 2px 6px;
+  font: inherit;
+  line-height: 1;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.wrong-table .unmark:hover { color: var(--ink-2); }
 
 .stats-actions {
   display: grid;
@@ -1797,6 +1810,7 @@ html[data-theme="dark"] .answer-input[disabled] { background: var(--paper-3); }
   .card-controls .btn { font-size: var(--fs-xs); padding-inline: var(--sp-3); }
   .result-actions { grid-template-columns: repeat(3, 1fr); }
   .stats-actions { grid-template-columns: repeat(2, 1fr); }
+  .stats-actions .btn:last-child { grid-column: 1 / -1; }   /* 清空鍵整行，不留下半格空位（同設定頁 danger 鍵的處理） */
   .settings-actions { grid-template-columns: repeat(2, 1fr); }
   .settings-actions .btn.danger { grid-column: 1 / -1; }
   .toast { bottom: calc(var(--actionbar-h) + var(--toast-gap) + env(safe-area-inset-bottom, 0px)); }
