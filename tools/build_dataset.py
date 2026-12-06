@@ -121,6 +121,7 @@ UNITS_CONFIG = [
     {"file": "第2段_第1次_信陵君竊符救趙_常識.csv", "id": "xinling_cs", "name": "《信陵君竊符救趙》・常識", "module": "changshi", "seg": 2, "exam": 1},
     {"file": "第2段_第1次_信陵君竊符救趙_課文理解_常識.csv", "id": "xinling_text", "name": "《信陵君竊符救趙》・課文理解", "module": "changshi", "seg": 2, "exam": 1},
     {"file": "第2段_第1次_唐代文學與近體詩_常識.csv", "id": "tangdai", "name": "唐代文學與近體詩", "module": "changshi", "seg": 2, "exam": 1},
+    {"file": "第2段_第1次_稱謂_常識.csv", "id": "chengwei", "name": "文化常識・稱謂", "module": "changshi", "seg": 2, "exam": 1},
 ]
 
 ID_PREFIX = {"mingju": "mj", "cijie": "cj", "changshi": "cs"}

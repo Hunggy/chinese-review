@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:44:01+08:00",
+  "generated_at": "2026-12-06T16:52:24+08:00",
   "source_dirs": [
     "source",
     "data/source"
@@ -343,20 +343,33 @@
       "exam": 1,
       "count": 25,
       "skipped": 0
+    },
+    {
+      "file": "第2段_第1次_稱謂_常識.csv",
+      "source": "source/第2段_第1次_稱謂_常識.csv",
+      "unit": "chengwei",
+      "name": "文化常識・稱謂",
+      "module": "changshi",
+      "known": true,
+      "detected_by": "已知來源",
+      "seg": 2,
+      "exam": 1,
+      "count": 85,
+      "skipped": 0
     }
   ],
   "module_counts": {
     "mingju": 156,
     "cijie": 272,
-    "changshi": 355
+    "changshi": 440
   },
-  "total": 783,
+  "total": 868,
   "segments": {
     "1": 614,
-    "2": 169
+    "2": 254
   },
   "exams": {
-    "1": 335,
+    "1": 420,
     "2": 448
   },
   "author_review": [
@@ -3326,6 +3339,431 @@
       "id": "cs-355",
       "unit": "tangdai",
       "note": "與近體詩相對的是古體詩。"
+    },
+    {
+      "id": "cs-356",
+      "unit": "chengwei",
+      "note": "本為一般自稱，秦始皇起專為皇帝自稱，他人不得擅用。"
+    },
+    {
+      "id": "cs-357",
+      "unit": "chengwei",
+      "note": "孤，小國之君的自謙。"
+    },
+    {
+      "id": "cs-358",
+      "unit": "chengwei",
+      "note": "寡人即寡德之人。"
+    },
+    {
+      "id": "cs-359",
+      "unit": "chengwei",
+      "note": "不谷即不善，古代天子及諸侯的謙稱。"
+    },
+    {
+      "id": "cs-360",
+      "unit": "chengwei",
+      "note": "下官、末官、小吏、臣、老臣等。"
+    },
+    {
+      "id": "cs-361",
+      "unit": "chengwei",
+      "note": "表示自己是新學後輩。"
+    },
+    {
+      "id": "cs-362",
+      "unit": "chengwei",
+      "note": "不才、不佞、不肖，表示自己沒有才能或才能平庸。"
+    },
+    {
+      "id": "cs-363",
+      "unit": "chengwei",
+      "note": "鄙，謙稱自己學識淺薄。"
+    },
+    {
+      "id": "cs-364",
+      "unit": "chengwei",
+      "note": "敝，謙稱自己或自己的事物不好。"
+    },
+    {
+      "id": "cs-365",
+      "unit": "chengwei",
+      "note": "卑，謙稱自己身份低微。"
+    },
+    {
+      "id": "cs-366",
+      "unit": "chengwei",
+      "note": "有私下、私自之意，使用時常有冒失、唐突的含義。"
+    },
+    {
+      "id": "cs-367",
+      "unit": "chengwei",
+      "note": "仆，謙稱自己是對方的僕人。"
+    },
+    {
+      "id": "cs-368",
+      "unit": "chengwei",
+      "note": "本指居住在郊野之人，後引申為見識短淺之人，常用以表示地位不高、見識淺薄。"
+    },
+    {
+      "id": "cs-369",
+      "unit": "chengwei",
+      "note": "婢子指受役的女子。"
+    },
+    {
+      "id": "cs-370",
+      "unit": "chengwei",
+      "note": "如家父（家嚴、家尊、家君）、家母（家慈）、家兄、家姊。"
+    },
+    {
+      "id": "cs-371",
+      "unit": "chengwei",
+      "note": "如舍弟、舍妹、舍侄；也可稱自己的家為寒舍、敝舍。"
+    },
+    {
+      "id": "cs-372",
+      "unit": "chengwei",
+      "note": "都是對別人稱自己父親的謙詞。"
+    },
+    {
+      "id": "cs-373",
+      "unit": "chengwei",
+      "note": "都是對別人稱自己母親的謙詞。"
+    },
+    {
+      "id": "cs-374",
+      "unit": "chengwei",
+      "note": "也作山荊、荊室。"
+    },
+    {
+      "id": "cs-375",
+      "unit": "chengwei",
+      "note": "以荊枝為釵、粗布為裙，形容婦女簡陋樸素的服飾，後演變成對自己妻子的謙稱。"
+    },
+    {
+      "id": "cs-376",
+      "unit": "chengwei",
+      "note": "犬子，對人稱自己的兒子。"
+    },
+    {
+      "id": "cs-377",
+      "unit": "chengwei",
+      "note": "弱息原指年幼弱小的子女，後多指自己幼弱的女兒。"
+    },
+    {
+      "id": "cs-378",
+      "unit": "chengwei",
+      "note": "息女，對人稱自己的女兒。"
+    },
+    {
+      "id": "cs-379",
+      "unit": "chengwei",
+      "note": "古人坐席時尊長者在上，故晚輩或地位低的人謙稱在下。"
+    },
+    {
+      "id": "cs-380",
+      "unit": "chengwei",
+      "note": "小可是有一定身份的人的自謙。"
+    },
+    {
+      "id": "cs-381",
+      "unit": "chengwei",
+      "note": "老人自謙時用老朽、老夫、老漢、老拙等。"
+    },
+    {
+      "id": "cs-382",
+      "unit": "chengwei",
+      "note": "老和尚自稱老衲。"
+    },
+    {
+      "id": "cs-383",
+      "unit": "chengwei",
+      "note": "對別國稱自己的國君為寡君。"
+    },
+    {
+      "id": "cs-384",
+      "unit": "chengwei",
+      "note": "另有陛下、大王等。"
+    },
+    {
+      "id": "cs-385",
+      "unit": "chengwei",
+      "note": "古人認為皇帝當乘車行天下，於是用「駕」代稱皇帝。"
+    },
+    {
+      "id": "cs-386",
+      "unit": "chengwei",
+      "note": "陛是宮殿的台階，臣子請階下之人把意思傳達上去，故稱陛下。"
+    },
+    {
+      "id": "cs-387",
+      "unit": "chengwei",
+      "note": "唐代以後只對太后、皇后、太子稱殿下。"
+    },
+    {
+      "id": "cs-388",
+      "unit": "chengwei",
+      "note": "麾是軍中將領指揮用的旌旗，為將帥指揮權力的象徵。"
+    },
+    {
+      "id": "cs-389",
+      "unit": "chengwei",
+      "note": "足下即手下人，不直接稱對方而稱其手下，表示尊敬。"
+    },
+    {
+      "id": "cs-390",
+      "unit": "chengwei",
+      "note": "不直接稱對方，而稱執事（侍從），表示尊敬。"
+    },
+    {
+      "id": "cs-391",
+      "unit": "chengwei",
+      "note": "令尊稱對方父親，令堂稱對方母親。"
+    },
+    {
+      "id": "cs-392",
+      "unit": "chengwei",
+      "note": "令閫稱對方妻子，令郎稱對方兒子，令愛（令嬡）稱對方女兒。"
+    },
+    {
+      "id": "cs-393",
+      "unit": "chengwei",
+      "note": "都可用來稱對方的父親。"
+    },
+    {
+      "id": "cs-394",
+      "unit": "chengwei",
+      "note": "賢用於稱平輩或晚輩，賢弟即對方的弟弟。"
+    },
+    {
+      "id": "cs-395",
+      "unit": "chengwei",
+      "note": "仁表示愛重，稱同輩友人中長於自己的人為仁兄。"
+    },
+    {
+      "id": "cs-396",
+      "unit": "chengwei",
+      "note": "唐朝以後丈、丈人專指妻父，又稱泰山。"
+    },
+    {
+      "id": "cs-397",
+      "unit": "chengwei",
+      "note": "妻母稱丈母或泰水。"
+    },
+    {
+      "id": "cs-398",
+      "unit": "chengwei",
+      "note": "如稱帝王的母親為太后，稱祖父為大（太）父。"
+    },
+    {
+      "id": "cs-399",
+      "unit": "chengwei",
+      "note": "用於敬稱地位高或年長的人，如先帝、先父。"
+    },
+    {
+      "id": "cs-400",
+      "unit": "chengwei",
+      "note": "先考稱去世的父親，先妣稱去世的母親。"
+    },
+    {
+      "id": "cs-401",
+      "unit": "chengwei",
+      "note": "如唐太宗、唐玄宗、宋太祖等；明清兩代也以年號代稱皇帝。"
+    },
+    {
+      "id": "cs-402",
+      "unit": "chengwei",
+      "note": "如洪武、崇禎、康熙、乾隆。"
+    },
+    {
+      "id": "cs-403",
+      "unit": "chengwei",
+      "note": "稱孔子為聖人，稱孟子為亞聖。"
+    },
+    {
+      "id": "cs-404",
+      "unit": "chengwei",
+      "note": "如「豎子不足與謀」。"
+    },
+    {
+      "id": "cs-405",
+      "unit": "chengwei",
+      "note": "《史記·項羽本紀》中范增語。"
+    },
+    {
+      "id": "cs-406",
+      "unit": "chengwei",
+      "note": "常見的平民百姓稱謂有布衣、黔首、黎民、生民、庶民、黎庶、蒼生、黎元、氓等。"
+    },
+    {
+      "id": "cs-407",
+      "unit": "chengwei",
+      "note": "庖是廚師，表示職業；丁是名。"
+    },
+    {
+      "id": "cs-408",
+      "unit": "chengwei",
+      "note": "師意為樂師，表明職業。"
+    },
+    {
+      "id": "cs-409",
+      "unit": "chengwei",
+      "note": "優亦稱優伶、伶人，古代用以稱以樂舞戲謔為職業的藝人，後亦稱戲曲演員。"
+    },
+    {
+      "id": "cs-410",
+      "unit": "chengwei",
+      "note": "貧賤而地位低下時結交的朋友。"
+    },
+    {
+      "id": "cs-411",
+      "unit": "chengwei",
+      "note": "情誼契合、親如兄弟。"
+    },
+    {
+      "id": "cs-412",
+      "unit": "chengwei",
+      "note": "同生死、共患難。"
+    },
+    {
+      "id": "cs-413",
+      "unit": "chengwei",
+      "note": "在遇到磨難時結成的朋友。"
+    },
+    {
+      "id": "cs-414",
+      "unit": "chengwei",
+      "note": "情投意合、友誼深厚。"
+    },
+    {
+      "id": "cs-415",
+      "unit": "chengwei",
+      "note": "現在「青梅竹馬」尤指長大後的異性朋友。"
+    },
+    {
+      "id": "cs-416",
+      "unit": "chengwei",
+      "note": "從小一起長大的同性朋友。"
+    },
+    {
+      "id": "cs-417",
+      "unit": "chengwei",
+      "note": "以平民身份相交。"
+    },
+    {
+      "id": "cs-418",
+      "unit": "chengwei",
+      "note": "輩分不同、年齡相差較大。"
+    },
+    {
+      "id": "cs-419",
+      "unit": "chengwei",
+      "note": "不拘於身份、形跡。"
+    },
+    {
+      "id": "cs-420",
+      "unit": "chengwei",
+      "note": "不因貴賤的變化而改變深厚友情。"
+    },
+    {
+      "id": "cs-421",
+      "unit": "chengwei",
+      "note": "在道義上彼此支持。"
+    },
+    {
+      "id": "cs-422",
+      "unit": "chengwei",
+      "note": "也指彼此慕名而未見過面的朋友。"
+    },
+    {
+      "id": "cs-423",
+      "unit": "chengwei",
+      "note": "原指包裹嬰兒用的帶子和被子，後借指未滿周歲的嬰兒。"
+    },
+    {
+      "id": "cs-424",
+      "unit": "chengwei",
+      "note": "指兩三歲的兒童，尚在襁褓，始知發笑。"
+    },
+    {
+      "id": "cs-425",
+      "unit": "chengwei",
+      "note": "齠齔指七八歲，兒童換牙，長出恆牙。"
+    },
+    {
+      "id": "cs-426",
+      "unit": "chengwei",
+      "note": "古時兒童未成年不戴帽子，頭髮下垂，故稱垂髫。"
+    },
+    {
+      "id": "cs-427",
+      "unit": "chengwei",
+      "note": "兒童將頭髮分作左右兩半，在頭頂各扎一個結，形如兩個羊角。"
+    },
+    {
+      "id": "cs-428",
+      "unit": "chengwei",
+      "note": "豆蔻初夏開花，比喻人還未成年。"
+    },
+    {
+      "id": "cs-429",
+      "unit": "chengwei",
+      "note": "成童時解散總角，把頭髮束成髻盤在頭頂。"
+    },
+    {
+      "id": "cs-430",
+      "unit": "chengwei",
+      "note": "因《論語·為政》「吾十有五而志於學」。"
+    },
+    {
+      "id": "cs-431",
+      "unit": "chengwei",
+      "note": "女子年滿十五，也稱笄年。"
+    },
+    {
+      "id": "cs-432",
+      "unit": "chengwei",
+      "note": "舊時文人把「瓜」字拆成兩個「八」字；又八乘八為六十四，故也稱六十四歲為破瓜。"
+    },
+    {
+      "id": "cs-433",
+      "unit": "chengwei",
+      "note": "古代男子二十歲行冠禮。"
+    },
+    {
+      "id": "cs-434",
+      "unit": "chengwei",
+      "note": "《論語·為政》：「三十而立。」"
+    },
+    {
+      "id": "cs-435",
+      "unit": "chengwei",
+      "note": "《論語·為政》：「四十而不惑。」"
+    },
+    {
+      "id": "cs-436",
+      "unit": "chengwei",
+      "note": "《論語·為政》：「五十而知天命。」"
+    },
+    {
+      "id": "cs-437",
+      "unit": "chengwei",
+      "note": "干支紀年六十年一輪，故稱花甲；《論語》「六十而耳順」。"
+    },
+    {
+      "id": "cs-438",
+      "unit": "chengwei",
+      "note": "杜甫「人生七十古來稀」；《論語》「七十而從心所欲」。"
+    },
+    {
+      "id": "cs-439",
+      "unit": "chengwei",
+      "note": "耄耋指八九十歲。"
+    },
+    {
+      "id": "cs-440",
+      "unit": "chengwei",
+      "note": "期頤指一百歲。"
     }
   ],
   "fallback_q": [
@@ -3354,7 +3792,7 @@
       "q_t": "解釋「鞫」"
     }
   ],
-  "t2s_count": 564,
+  "t2s_count": 585,
   "s2t_fixes": [
     {
       "from": "为",
@@ -3395,6 +3833,7 @@
     "乡",
     "于",
     "亲",
+    "仆",
     "从",
     "余",
     "儿",
@@ -3410,6 +3849,7 @@
     "叙",
     "台",
     "吃",
+    "后",
     "听",
     "咸",
     "备",
