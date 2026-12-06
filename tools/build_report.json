@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:41:24+08:00",
+  "generated_at": "2026-12-06T16:44:01+08:00",
   "source_dirs": [
     "source",
     "data/source"
@@ -317,20 +317,46 @@
       "exam": 1,
       "count": 27,
       "skipped": 0
+    },
+    {
+      "file": "第2段_第1次_信陵君竊符救趙_課文理解_常識.csv",
+      "source": "source/第2段_第1次_信陵君竊符救趙_課文理解_常識.csv",
+      "unit": "xinling_text",
+      "name": "《信陵君竊符救趙》・課文理解",
+      "module": "changshi",
+      "known": true,
+      "detected_by": "已知來源",
+      "seg": 2,
+      "exam": 1,
+      "count": 19,
+      "skipped": 0
+    },
+    {
+      "file": "第2段_第1次_唐代文學與近體詩_常識.csv",
+      "source": "source/第2段_第1次_唐代文學與近體詩_常識.csv",
+      "unit": "tangdai",
+      "name": "唐代文學與近體詩",
+      "module": "changshi",
+      "known": true,
+      "detected_by": "已知來源",
+      "seg": 2,
+      "exam": 1,
+      "count": 25,
+      "skipped": 0
     }
   ],
   "module_counts": {
     "mingju": 156,
     "cijie": 272,
-    "changshi": 311
+    "changshi": 355
   },
-  "total": 739,
+  "total": 783,
   "segments": {
     "1": 614,
-    "2": 125
+    "2": 169
   },
   "exams": {
-    "1": 291,
+    "1": 335,
     "2": 448
   },
   "author_review": [
@@ -3080,6 +3106,226 @@
       "id": "cs-311",
       "unit": "xinling_cs",
       "note": "楚國春申君，名黃歇。"
+    },
+    {
+      "id": "cs-312",
+      "unit": "xinling_text",
+      "note": "信陵君是魏昭王少子、安釐王異母弟。"
+    },
+    {
+      "id": "cs-313",
+      "unit": "xinling_text",
+      "note": "信陵君名無忌。"
+    },
+    {
+      "id": "cs-314",
+      "unit": "xinling_text",
+      "note": "侯嬴年七十，家貧，為大梁夷門監者。"
+    },
+    {
+      "id": "cs-315",
+      "unit": "xinling_text",
+      "note": "侯嬴年七十。"
+    },
+    {
+      "id": "cs-316",
+      "unit": "xinling_text",
+      "note": "公子聞之，往請，欲厚遺之。"
+    },
+    {
+      "id": "cs-317",
+      "unit": "xinling_text",
+      "note": "侯嬴自言修身潔行數十年，不因守門困窘而受公子財。"
+    },
+    {
+      "id": "cs-318",
+      "unit": "xinling_text",
+      "note": "公子從車騎，虛左，自迎夷門侯生。"
+    },
+    {
+      "id": "cs-319",
+      "unit": "xinling_text",
+      "note": "侯嬴欲就公子之名，故久立公子車騎市中。"
+    },
+    {
+      "id": "cs-320",
+      "unit": "xinling_text",
+      "note": "嬴聞晉鄙之兵符常在王臥內。"
+    },
+    {
+      "id": "cs-321",
+      "unit": "xinling_text",
+      "note": "如姬最幸，出入王臥內，力能竊之。"
+    },
+    {
+      "id": "cs-322",
+      "unit": "xinling_text",
+      "note": "如姬父為人所殺，公子使客斬其仇頭，敬進如姬。"
+    },
+    {
+      "id": "cs-323",
+      "unit": "xinling_text",
+      "note": "朱亥袖四十斤鐵椎，椎殺晉鄙。"
+    },
+    {
+      "id": "cs-324",
+      "unit": "xinling_text",
+      "note": "至鄴，矯魏王令代晉鄙。"
+    },
+    {
+      "id": "cs-325",
+      "unit": "xinling_text",
+      "note": "勒兵下令：父子俱在軍中父歸，兄弟俱在軍中兄歸，獨子無兄弟歸養。"
+    },
+    {
+      "id": "cs-326",
+      "unit": "xinling_text",
+      "note": "得選兵八萬人，進兵擊秦軍。"
+    },
+    {
+      "id": "cs-327",
+      "unit": "xinling_text",
+      "note": "請數公子行日，以至晉鄙軍之日，北鄉自剄。"
+    },
+    {
+      "id": "cs-328",
+      "unit": "xinling_text",
+      "note": "秦軍解去，遂救邯鄲，存趙。"
+    },
+    {
+      "id": "cs-329",
+      "unit": "xinling_text",
+      "note": "公子姊為趙惠文王弟平原君夫人。"
+    },
+    {
+      "id": "cs-330",
+      "unit": "xinling_text",
+      "note": "選自《史記·魏公子列傳》。"
+    },
+    {
+      "id": "cs-331",
+      "unit": "tangdai",
+      "note": "唐詩分初唐、盛唐、中唐、晚唐四個時期。"
+    },
+    {
+      "id": "cs-332",
+      "unit": "tangdai",
+      "note": "初唐四傑為王勃、楊炯、盧照鄰、駱賓王。"
+    },
+    {
+      "id": "cs-333",
+      "unit": "tangdai",
+      "note": "陳子昂提倡漢魏風骨，反對齊梁綺靡詩風。"
+    },
+    {
+      "id": "cs-334",
+      "unit": "tangdai",
+      "note": "盛唐山水田園詩派以王維、孟浩然為代表。"
+    },
+    {
+      "id": "cs-335",
+      "unit": "tangdai",
+      "note": "盛唐邊塞詩派以高適、岑參為代表。"
+    },
+    {
+      "id": "cs-336",
+      "unit": "tangdai",
+      "note": "李白詩風飄逸，被稱為「詩仙」。"
+    },
+    {
+      "id": "cs-337",
+      "unit": "tangdai",
+      "note": "杜甫詩風沉鬱，被稱為「詩聖」。"
+    },
+    {
+      "id": "cs-338",
+      "unit": "tangdai",
+      "note": "杜甫的詩真實反映安史之亂前後的社會，被稱為「詩史」。"
+    },
+    {
+      "id": "cs-339",
+      "unit": "tangdai",
+      "note": "白居易與元稹倡導新樂府運動。"
+    },
+    {
+      "id": "cs-340",
+      "unit": "tangdai",
+      "note": "白居易主張「文章合為時而著，歌詩合為事而作」。"
+    },
+    {
+      "id": "cs-341",
+      "unit": "tangdai",
+      "note": "中唐古文運動以韓愈、柳宗元為倡導者。"
+    },
+    {
+      "id": "cs-342",
+      "unit": "tangdai",
+      "note": "晚唐李商隱、杜牧合稱「小李杜」。"
+    },
+    {
+      "id": "cs-343",
+      "unit": "tangdai",
+      "note": "詩歌是唐代文學的最高成就。"
+    },
+    {
+      "id": "cs-344",
+      "unit": "tangdai",
+      "note": "近體詩又稱今體詩，與古體詩相對。"
+    },
+    {
+      "id": "cs-345",
+      "unit": "tangdai",
+      "note": "近體詩形成並成熟於唐代。"
+    },
+    {
+      "id": "cs-346",
+      "unit": "tangdai",
+      "note": "近體詩分律詩與絕句兩種。"
+    },
+    {
+      "id": "cs-347",
+      "unit": "tangdai",
+      "note": "律詩每首八句。"
+    },
+    {
+      "id": "cs-348",
+      "unit": "tangdai",
+      "note": "絕句每首四句。"
+    },
+    {
+      "id": "cs-349",
+      "unit": "tangdai",
+      "note": "五律每句五字，全首四十字。"
+    },
+    {
+      "id": "cs-350",
+      "unit": "tangdai",
+      "note": "七律每句七字，全首五十六字。"
+    },
+    {
+      "id": "cs-351",
+      "unit": "tangdai",
+      "note": "近體詩偶句押韻，一韻到底，一般押平聲韻。"
+    },
+    {
+      "id": "cs-352",
+      "unit": "tangdai",
+      "note": "律詩中間兩聯（頷聯、頸聯）要求對仗。"
+    },
+    {
+      "id": "cs-353",
+      "unit": "tangdai",
+      "note": "律詩四聯依次為首聯、頷聯、頸聯、尾聯。"
+    },
+    {
+      "id": "cs-354",
+      "unit": "tangdai",
+      "note": "近體詩講究平仄與粘對。"
+    },
+    {
+      "id": "cs-355",
+      "unit": "tangdai",
+      "note": "與近體詩相對的是古體詩。"
     }
   ],
   "fallback_q": [
@@ -3108,7 +3354,7 @@
       "q_t": "解釋「鞫」"
     }
   ],
-  "t2s_count": 546,
+  "t2s_count": 564,
   "s2t_fixes": [
     {
       "from": "为",
