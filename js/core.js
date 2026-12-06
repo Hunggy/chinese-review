@@ -641,6 +641,10 @@
     }
     if (item.type === 'cijie') {
       var a = list_pair(item, 'a');
+      var at = (a.t || []).filter(Boolean);
+      var as = (a.s || []).filter(Boolean);
+      /* 多義項（如「介詞，對、向」）合併成一個正確項，避免只認第一個義項 */
+      if (at.length > 1) return { t: at.join('；'), s: as.join('；') };
       return { t: a.t[0] || '', s: a.s[0] || '' };
     }
     var c = pair(item, 'a');
@@ -704,6 +708,12 @@
       if (only_mj.length >= 4) pool = only_mj;
     }
     var correct = answer_variants(item, direction);
+    /* 詞解同一題的其他義項不得再當干擾項（否則一個正確義項會被判錯） */
+    var alt_norms = [];
+    if (item.type === 'cijie') {
+      var ap = list_pair(item, 'a');
+      alt_norms = (ap.t || []).concat(ap.s || []).map(norm).filter(Boolean);
+    }
 
     /* 名句維持原狀（不做形態分組）；常識／詞解才用 group + 答案形態 */
     var use_shape = item.type !== 'mingju';
@@ -739,6 +749,7 @@
     var picked = [], taken = {};
     taken[norm(correct.t)] = 1;
     if (norm(correct.s)) taken[norm(correct.s)] = 1;
+    for (i = 0; i < alt_norms.length; i++) taken[alt_norms[i]] = 1;
     function cand_norm(c) {
       if (c.n === null) c.n = norm(c.v.t) || norm(c.v.s);
       return c.n;

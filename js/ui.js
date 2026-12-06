@@ -1202,7 +1202,13 @@
       return;
     }
     if (index < 0 || index >= o.options.length) return;
-    do_answer(item, index === o.correct_index, {
+    var chosen = o.options[index];
+    var ok = index === o.correct_index;
+    /* 詞解多義項：選到同題其他義項（例："為"答"向"）也算對 */
+    if (!ok && item.type === 'cijie' && chosen && chosen.t) {
+      ok = C.grade_text(item, chosen.t).ok;
+    }
+    do_answer(item, ok, {
       user: '',
       mc: { options: o.options.slice(), chosen: index, correct_index: o.correct_index }
     });

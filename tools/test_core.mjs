@@ -300,6 +300,20 @@ with_dataset(ds_mc, () => {
 
   const cross = C.build_options(target, [target, C.items()[4], C.items()[8]], { seed: 3 });
   ok(cross.options.length >= 2, '同題型優先，不足時才跨題型（' + cross.options.length + ' 個）');
+
+  /* 迴歸：詞解多義項（如「介詞，對、向」）在選擇題中合併成一個正確項，
+     其他義項不得再當干擾項（否則選「向」會被誤判錯） */
+  const multi = {
+    id: 'multi-cj', type: 'cijie', unit: 'A', group: '',
+    w_t: '為', w_s: '为', q_t: '如姬【為】公子泣', q_s: '如姬【为】公子泣',
+    a_t: ['介詞', '對', '向'], a_s: ['介词', '对', '向'],
+    k_t: ['介詞', '對', '向'], k_s: ['介词', '对', '向'], note: ''
+  };
+  const mo = C.build_options(multi, [multi].concat(C.items()), { seed: 3 });
+  eq(C.norm(mo.correct.t), C.norm('介詞；對；向'), '多義項合併成一個正確項');
+  eq(mo.options.map((o) => C.norm(o.t)).filter((n) => n === C.norm('向')).length, 0,
+    '同題其他義項不當干擾項');
+  ok(C.grade_text(multi, '向').ok, '多義項任一義項（向）判對');
 });
 
 ['mingju', 'cijie', 'changshi'].forEach((type) => {
