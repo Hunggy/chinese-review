@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERSION = 'cn-review-2026-12-06.7';
+  var VERSION = 'cn-review-2026-12-06.8';
 
   var PRECACHE = [
     './',
