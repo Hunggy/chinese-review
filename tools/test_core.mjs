@@ -1083,6 +1083,8 @@ with_dataset({
   eq(C.filter_by_scope(scoped, { seg: 'all', exam: 'all' }).length, 6, '全部＝6 題');
   eq(C.exam_rows(scoped, '2').map((r) => r.value), [1, 3], '段 2 的次選項＝1,3');
   eq(C.seg_rows(scoped).map((r) => r.value), [1, 2, 3], '段選項＝1,2,3');
+  eq(C.filter_by_units(scoped, ['u1'], { seg: '2' }).length, 2, '單元＋段疊加過濾（瀏覺頁用）');
+  eq(C.filter_by_units(scoped, ['u9'], { seg: '2' }).length, 0, '已選單元在段內無題 → 0 題');
   const sess = C.create_session({ module: 'cijie', mode: 'practice', seg: '2', exam: '3' });
   eq(sess.total, 1, 'create_session 套用段／次 → 1 題');
 });

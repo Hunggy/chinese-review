@@ -22,7 +22,7 @@
     mc_pick: null,        /* 名句作者出處 split 選擇題：兩組暫存 {author, work}（-1 = 未選） */
     review: null,         /* {cursor} */
     result: null,
-    browse: { q: '', units: ['all'], open: {} },
+    browse: { q: '', units: ['all'], open: {}, module: 'all', seg: 'all' },
     draft: '',            /* 未提交的輸入 */
     dual_author: '',      /* 作者・出處模式的兩欄草稿 */
     dual_source: '',
@@ -812,8 +812,42 @@
    * 8. 瀏覽
    * ============================================================ */
 
+  /* 瀏覽頁篩選狀態：模組（題型）→ 段 → 單元，三層疊加（與練習頁設定互不相干）。
+   * 模組／段切換後，已選單元若不在目前範圍，取「已選 ∩ 目前可見」交集過濾；
+   * 交集為空時視為「全部」，避免出現「選中但不可見 → 列表空白」的死角。 */
+  function browse_state() {
+    var module = ['mingju', 'cijie', 'changshi'].indexOf(S.browse.module) >= 0 ? S.browse.module : 'all';
+    var items = module === 'all' ? C.items() : C.items_for_module(module);
+    var segs = C.seg_rows(items);
+    var seg = C.norm_scope_value(S.browse.seg);
+    var seg_ids = segs.map(function (r) { return String(r.value); });
+    if (seg !== 'all' && seg_ids.indexOf(seg) < 0) seg = 'all';
+
+    /* 目前模組＋段內實際有題的單元（chips 只渲染這些，數字＝該範圍題數） */
+    var in_seg = C.filter_by_scope(items, { seg: seg });
+    var counts = {};
+    in_seg.forEach(function (it) { counts[it.unit] = (counts[it.unit] || 0) + 1; });
+    var unit_rows = C.units_for_module(module === 'all' ? 'mixed' : module)
+      .filter(function (u) { return counts[u.id] > 0; })
+      .map(function (u) { return { id: u.id, name: u.name, count: counts[u.id] }; });
+
+    var vis_ids = unit_rows.map(function (u) { return u.id; });
+    var picked = (S.browse.units || []).filter(function (u) {
+      return u !== 'all' && vis_ids.indexOf(u) >= 0;
+    });
+    return {
+      module: module,
+      items: items,
+      segs: segs,
+      seg: seg,
+      unit_rows: unit_rows,
+      units: picked.length ? picked : ['all']
+    };
+  }
+
   function browse_items() {
-    var scope = C.filter_by_units(C.items(), S.browse.units);
+    var st = browse_state();
+    var scope = C.filter_by_units(st.items, st.units, { seg: st.seg });
     return C.search_items(S.browse.q, scope);
   }
 
@@ -894,14 +928,28 @@
   }
 
   function browse_html() {
+    var st = browse_state();
     var bl = browse_list_html();
+
+    /* 模組行：全部／名句／詞解／常識（只列實際有題的題型；資料只有一種題型時整行隱藏） */
+    var mod_counts = {};
+    C.items().forEach(function (it) { mod_counts[it.type] = (mod_counts[it.type] || 0) + 1; });
+    var mod_rows = ['mingju', 'cijie', 'changshi'].filter(function (t) { return mod_counts[t] > 0; })
+      .map(function (t) { return { id: t, name: type_label(t), count: mod_counts[t] }; });
+    var mod_block = mod_rows.length > 1 ? chips_html('browse-module', mod_rows, [st.module]) : '';
+
+    /* 段行：沿用練習頁的段 chips（只有一段時整行隱藏） */
+    var seg_block = st.segs.length > 1 ? scope_chips_html('browse-seg', st.segs, st.seg) : '';
+
     return '' +
       '<main class="screen" data-screen="browse">' +
         '<section class="browse">' +
           '<div class="browse-tools">' +
             '<input class="search-input" id="browseSearch" type="search" placeholder="搜尋名句、詞解、出處…" value="' + h(S.browse.q) + '" />' +
           '</div>' +
-          chips_html('units', C.units_for_module('mixed'), S.browse.units) +
+          mod_block +
+          seg_block +
+          chips_html('units', st.unit_rows, st.units) +
           '<div class="browse-list">' + bl.list + '</div>' +
           '<p class="empty"' + (bl.empty ? '' : ' hidden') + '>沒有符合的項目。</p>' +
         '</section>' +
@@ -1481,6 +1529,20 @@
     render();
   }
 
+  /* 瀏覽頁：模組（題型）／段切換——只影響瀏覽頁狀態，不動練習設定與 localStorage。
+   * 切換上層篩選時把單元重設為「全部」，避免「選了全部模組，列表卻還被舊單元限制」。 */
+  function set_browse_module(value) {
+    S.browse.module = ['mingju', 'cijie', 'changshi'].indexOf(value) >= 0 ? value : 'all';
+    S.browse.units = ['all'];
+    render();
+  }
+
+  function set_browse_seg(value) {
+    S.browse.seg = C.norm_scope_value(value);
+    S.browse.units = ['all'];
+    render();
+  }
+
   function on_value(el) {
     var field = el.parentElement ? el.parentElement.getAttribute('data-field') : null;
     var value = el.getAttribute('data-value');
@@ -1490,6 +1552,8 @@
     if (container.classList.contains('chips')) {
       if (field === 'segments') { set_segment(value); return; }
       if (field === 'exams') { set_exam(value); return; }
+      if (field === 'browse-module') { set_browse_module(value); return; }
+      if (field === 'browse-seg') { set_browse_seg(value); return; }
       if (S.screen === 'browse') {
         var cur = S.browse.units.slice();
         if (value === 'all') cur = ['all'];

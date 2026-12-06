@@ -1445,6 +1445,9 @@ a { color: var(--accent-ink); text-underline-offset: 3px; }
 
 .browse-tools { margin-bottom: var(--sp-3); }
 
+/* 瀏覽頁多行 chips（模組／段／單元）之間的縱向間距 */
+.browse .chips + .chips { margin-top: var(--sp-2); }
+
 .search-input {
   width: 100%;
   min-height: 50px;
