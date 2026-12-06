@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T17:08:15+08:00",
+  "generated_at": "2026-12-06T20:26:07+08:00",
   "source_dirs": [
     "source",
     "data/source"
@@ -4333,7 +4333,7 @@
       "q_t": "解釋「鞫」"
     }
   ],
-  "t2s_count": 601,
+  "t2s_count": 652,
   "s2t_fixes": [
     {
       "from": "为",

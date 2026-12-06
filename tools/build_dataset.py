@@ -902,6 +902,10 @@ def build_dataset(now: str = None):
             t_fields.append(it["t"])
         elif it["type"] in ("changshi", "cijie"):
             t_fields.extend(it.get("accept", []))   # accept 含繁簡兩種形式，都要進 t2s 表
+        if it.get("note"):
+            t_fields.append(it["note"])            # note 是繁體原文（note_s 才是簡體），漏收會讓簡體模式殘留繁體字
+        if it.get("group"):
+            t_fields.append(it["group"])           # group（如「籍貫」）也是繁體，且會顯示在選項分組
     t_fields.extend(u["name"] for u in units)
 
     chars = set()
@@ -912,6 +916,16 @@ def build_dataset(now: str = None):
         conv = T2S.convert(ch)
         if conv and conv != ch:
             t2s_table[ch] = conv
+    # 單字多音／詞級例外：OpenCC 逐字會把這些字轉錯（但整詞不會），故不逐字轉，
+    # 簡體模式下保留原字（寧可略不標準，也不要出現「干隆」「慰借」這種錯字）。
+    T2S_EXCLUDE = {
+        "乾",  # 乾隆、乾坤 在簡體仍作「乾」（只有乾燥才作干燥）
+        "藉",  # 慰藉、狼藉 在簡體仍作「藉」（只有藉口作借口）
+        "徵",  # 宮商角徵羽（zhǐ）在簡體仍作「徵」，不能逐字轉「征」
+        "瞭",  # 瞭解作「了解」，但瞭望保留「瞭」；課文語境不逐字轉
+    }
+    for ch in T2S_EXCLUDE:
+        t2s_table.pop(ch, None)
 
     # 繁體欄位中「可能」殘留的簡體字：只看詞解／常識這些本來就是繁體的來源欄位
     # （名句 t 是 s2t 產生的，不列入，否則會誤報「余／峰」等修正後的字）。

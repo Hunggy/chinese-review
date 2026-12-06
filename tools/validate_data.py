@@ -462,7 +462,11 @@ def validate(data: dict, js_data, report):
 
     # 4. t2s 覆蓋率
     if isinstance(t2s, dict):
+        # 與 build_dataset.py 的 T2S_EXCLUDE 同步：單字多音／詞級例外，允許不收錄
+        t2s_exclude = {"乾", "藉", "徵", "瞭"}
         for ch in sorted(t_side_chars):
+            if ch in t2s_exclude:
+                continue
             conv = T2S.convert(ch)
             if conv != ch:
                 if ch not in t2s:
@@ -470,7 +474,9 @@ def validate(data: dict, js_data, report):
                 elif t2s[ch] != conv:
                     err("t2s 映射錯誤：%s → %s（應為 %s）" % (ch, t2s[ch], conv))
         for ch, val in t2s.items():
-            if ch == val:
+            if ch in t2s_exclude:
+                err("t2s 不應收錄例外字：%s" % ch)
+            elif ch == val:
                 err("t2s 不應收錄無差異的字：%s" % ch)
             elif T2S.convert(ch) != val:
                 err("t2s 值與 OpenCC 不一致：%s → %s" % (ch, val))
