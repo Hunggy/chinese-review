@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:36:50+08:00",
+  "generated_at": "2026-12-06T16:41:24+08:00",
   "source_dirs": [
     "source",
     "data/source"
@@ -304,20 +304,33 @@
       "exam": 1,
       "count": 48,
       "skipped": 0
+    },
+    {
+      "file": "第2段_第1次_信陵君竊符救趙_常識.csv",
+      "source": "source/第2段_第1次_信陵君竊符救趙_常識.csv",
+      "unit": "xinling_cs",
+      "name": "《信陵君竊符救趙》・常識",
+      "module": "changshi",
+      "known": true,
+      "detected_by": "已知來源",
+      "seg": 2,
+      "exam": 1,
+      "count": 27,
+      "skipped": 0
     }
   ],
   "module_counts": {
     "mingju": 156,
     "cijie": 272,
-    "changshi": 284
+    "changshi": 311
   },
-  "total": 712,
+  "total": 739,
   "segments": {
     "1": 614,
-    "2": 98
+    "2": 125
   },
   "exams": {
-    "1": 264,
+    "1": 291,
     "2": 448
   },
   "author_review": [
@@ -2932,6 +2945,141 @@
       "id": "cj-272",
       "unit": "xinling",
       "note": "「下」名词作动词，降低身份礼待士人。"
+    },
+    {
+      "id": "cs-285",
+      "unit": "xinling_cs",
+      "note": "選自《史記·魏公子列傳》。"
+    },
+    {
+      "id": "cs-286",
+      "unit": "xinling_cs",
+      "note": "司馬遷，字子長。"
+    },
+    {
+      "id": "cs-287",
+      "unit": "xinling_cs",
+      "note": "龍門在今陝西韓城。"
+    },
+    {
+      "id": "cs-288",
+      "unit": "xinling_cs",
+      "note": "他是西漢時期著名的史學家和文學家。"
+    },
+    {
+      "id": "cs-289",
+      "unit": "xinling_cs",
+      "note": "因曾任太史令，故自稱「太史公」。"
+    },
+    {
+      "id": "cs-290",
+      "unit": "xinling_cs",
+      "note": "後世尊稱司馬遷為「史聖」。"
+    },
+    {
+      "id": "cs-291",
+      "unit": "xinling_cs",
+      "note": "最早稱《太史公書》或《太史公記》。"
+    },
+    {
+      "id": "cs-292",
+      "unit": "xinling_cs",
+      "note": "全書共一百三十篇。"
+    },
+    {
+      "id": "cs-293",
+      "unit": "xinling_cs",
+      "note": "上起傳說中的黃帝，下至漢武帝太初年間。"
+    },
+    {
+      "id": "cs-294",
+      "unit": "xinling_cs",
+      "note": "與《漢書》《後漢書》《三國志》合稱「前四史」。"
+    },
+    {
+      "id": "cs-295",
+      "unit": "xinling_cs",
+      "note": "魯迅譽之為「史家之絕唱，無韻之《離騷》」。"
+    },
+    {
+      "id": "cs-296",
+      "unit": "xinling_cs",
+      "note": "十二本紀：按年代記述帝王的言行和政績。"
+    },
+    {
+      "id": "cs-297",
+      "unit": "xinling_cs",
+      "note": "三十世家：記述諸侯的興衰和傑出人物的事跡。"
+    },
+    {
+      "id": "cs-298",
+      "unit": "xinling_cs",
+      "note": "七十列傳：記述各類名人的生平事跡。"
+    },
+    {
+      "id": "cs-299",
+      "unit": "xinling_cs",
+      "note": "十表：按年代譜列各時期的重大事件。"
+    },
+    {
+      "id": "cs-300",
+      "unit": "xinling_cs",
+      "note": "八書：記載各種典章制度的發展。"
+    },
+    {
+      "id": "cs-301",
+      "unit": "xinling_cs",
+      "note": "事在戰國末期，秦國吞併六國在即。"
+    },
+    {
+      "id": "cs-302",
+      "unit": "xinling_cs",
+      "note": "秦大破趙軍，坑殺趙降卒四十萬。"
+    },
+    {
+      "id": "cs-303",
+      "unit": "xinling_cs",
+      "note": "秦乘勝圍趙都邯鄲，企圖一舉滅趙。"
+    },
+    {
+      "id": "cs-304",
+      "unit": "xinling_cs",
+      "note": "着重叙寫「結友侯嬴」和「竊符救趙」兩件事。"
+    },
+    {
+      "id": "cs-305",
+      "unit": "xinling_cs",
+      "note": "讚揚他仁而下士的謙遜作風。"
+    },
+    {
+      "id": "cs-306",
+      "unit": "xinling_cs",
+      "note": "讚揚他急人之困的義勇精神。"
+    },
+    {
+      "id": "cs-307",
+      "unit": "xinling_cs",
+      "note": "明朝人茅坤曾作此讚。"
+    },
+    {
+      "id": "cs-308",
+      "unit": "xinling_cs",
+      "note": "魏國信陵君，名無忌。"
+    },
+    {
+      "id": "cs-309",
+      "unit": "xinling_cs",
+      "note": "齊國孟嘗君，名田文。"
+    },
+    {
+      "id": "cs-310",
+      "unit": "xinling_cs",
+      "note": "趙國平原君，名趙勝。"
+    },
+    {
+      "id": "cs-311",
+      "unit": "xinling_cs",
+      "note": "楚國春申君，名黃歇。"
     }
   ],
   "fallback_q": [
@@ -2960,7 +3108,7 @@
       "q_t": "解釋「鞫」"
     }
   ],
-  "t2s_count": 539,
+  "t2s_count": 546,
   "s2t_fixes": [
     {
       "from": "为",
@@ -3013,6 +3161,7 @@
     "势",
     "占",
     "发",
+    "叙",
     "台",
     "吃",
     "听",
