@@ -1047,6 +1047,9 @@
           setting_row('順序', '練習出題順序', seg_html('order', [
             { value: 'shuffle', label: '亂序' }, { value: 'original', label: '原順序' }
           ], s.order)) +
+          setting_row('答題音效', '答對／答錯時的提示音', seg_html('sound', [
+            { value: 'on', label: '開' }, { value: 'off', label: '關' }
+          ], s.sound ? 'on' : 'off')) +
 
           '<div class="settings-actions">' +
             '<button class="btn btn-ghost" type="button" data-action="export">📤 匯出進度</button>' +
@@ -1146,6 +1149,58 @@
   /* ============================================================
    * 12. 流程控制
    * ============================================================ */
+
+  /* ---- 答題音效：Web Audio 合成，無外部音檔 ----
+   * 懶建 AudioContext；suspended 時在使用者手勢裡 resume；
+   * node / file:// / 舊瀏覽器無 AudioContext 時一律靜默降級。 */
+  var audio_ctx = null;
+
+  function get_audio_ctx() {
+    if (typeof window === 'undefined') return null;
+    if (!audio_ctx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      try { audio_ctx = new Ctx(); } catch (e) { return null; }
+    }
+    return audio_ctx;
+  }
+
+  function play_tone(ctx, freq, start, duration, type, volume) {
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.02);
+  }
+
+  function play_sound(ok) {
+    if (!S.settings || !S.settings.sound) return;
+    try {
+      var ctx = get_audio_ctx();
+      if (!ctx) return;
+      var schedule = function () {
+        var t = ctx.currentTime;
+        if (ok) {
+          /* 答對：短促兩音「叮」 */
+          play_tone(ctx, 880, t, 0.07, 'sine', 0.12);
+          play_tone(ctx, 1318.5, t + 0.075, 0.09, 'sine', 0.1);
+        } else {
+          /* 答錯：低音兩下「嗶」 */
+          play_tone(ctx, 196, t, 0.09, 'triangle', 0.12);
+          play_tone(ctx, 165, t + 0.1, 0.12, 'triangle', 0.1);
+        }
+      };
+      /* 瀏覽器自動播放策略：首次必須在使用者手勢裡 resume 後才能出聲 */
+      if (ctx.state === 'suspended') ctx.resume().then(schedule).catch(function () {});
+      else schedule();
+    } catch (e) { /* 音效不可用時靜默降級 */ }
+  }
 
   function choose_module(id) {
     S.module = id;
@@ -1280,6 +1335,7 @@
     S.draft = '';
     S.phase = 'answered';
     S.live_phase = 'answered';
+    play_sound(rec.ok);   /* 音效跟著 toast 走：答對叮、答錯嗶 */
     render();
 
     if (S.screen === 'quiz') {
@@ -1343,6 +1399,7 @@
     var rec = C.session_override(s, S.last.seq);
     if (!rec) return;
     record_override(rec.id);
+    play_sound(true);   /* 手動改判為對，也給一聲對音 */
     toast('已算你對');
     render();
   }
@@ -1372,6 +1429,7 @@
     var out = C.session_answer(s, known, { user: '' });
     if (!out) return;
     C.record(out.rec.id, known, {});
+    play_sound(known);   /* 翻卡自評：記住了叮、稍後再見嗶 */
     toast(known ? '記住了' : '稍後再見');
     S.last = null;
     S.phase = 'flash-front';
@@ -1584,6 +1642,13 @@
     if (field === 'script') { set_script(value); return; }
     if (field === 'theme') { set_theme(value); return; }
     if (field === 'font') { set_font(value); return; }
+    if (field === 'sound') {
+      var sound_on = value === 'on';
+      set_setting({ sound: sound_on });
+      if (sound_on) play_sound(true);   /* 開啟當下播一聲對音，立刻聽到效果 */
+      render();
+      return;
+    }
     var patch = {};
     patch[field] = value;
     set_setting(patch);

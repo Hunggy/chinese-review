@@ -1103,6 +1103,7 @@
       module: 'mingju',
       seg: 'all',
       exam: 'all',
+      sound: true,
       units: {}
     };
   }
@@ -1153,6 +1154,7 @@
     s.seg = norm_scope_value(s.seg);
     s.exam = norm_scope_value(s.exam);
     if (!s.units || typeof s.units !== 'object' || is_array(s.units)) s.units = {};
+    s.sound = !!s.sound;
     return s;
   }
 
